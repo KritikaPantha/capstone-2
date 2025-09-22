@@ -1,0 +1,14 @@
+use role accountadmin;
+
+create warehouse dbt_wh1 with warehouse_size = 'x-small';
+create database if not exists dbt_db1;
+create role if not exists dbt_role1;
+
+show grants on warehouse dbt_wh1;
+grant usage on warehouse dbt_wh1 to role dbt_role1;
+
+grant role dbt_role1 to user kay;
+grant all on database dbt_db1 to role dbt_role1;
+
+use role dbt_role1;
+create schema dbt_db1.dbt_schema1;
